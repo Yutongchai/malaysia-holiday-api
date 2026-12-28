@@ -28,6 +28,8 @@ python3 -m venv .venv
 | `/workdays?state=SGR&start=2027-01-01&end=2027-01-31` | 区间内的工作日数（含首尾） |
 | `/workdays/add?state=KUL&date=2027-03-09&days=1` | 往后（负数则往前）数几个工作日 |
 
+任何网站的前端都可以直接调用（已开启 CORS，仅 GET）。
+
 支持 2015 到 2030 年。`estimated: true` 表示日期是推算的。
 
 ## 部署（Vercel）

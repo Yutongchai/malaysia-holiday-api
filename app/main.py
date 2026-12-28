@@ -4,6 +4,7 @@ from datetime import date
 from enum import Enum
 
 from fastapi import FastAPI, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 
 from app import core
@@ -13,6 +14,9 @@ app = FastAPI(
     version="0.1.0",
     description="Public holidays and working days by Malaysian state. Not an official government source.",
 )
+
+# Public, read-only data with no cookies or keys, so any website may call it.
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
 State = Enum("State", {code: code for code in core.STATES}, type=str)
 

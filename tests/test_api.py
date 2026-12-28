@@ -75,3 +75,9 @@ def test_bad_input(path, params, status):
 def test_home_goes_to_docs():
     response = client.get("/", follow_redirects=False)
     assert response.headers["location"] == "/docs"
+
+
+def test_other_websites_may_call():
+    response = client.get("/states", headers={"Origin": "https://example.com"})
+    assert response.headers["access-control-allow-origin"] == "*"
+    assert "access-control-allow-credentials" not in response.headers
