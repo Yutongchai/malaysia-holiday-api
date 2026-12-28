@@ -70,3 +70,8 @@ def test_count_and_add_working_days_agree():
 )
 def test_bad_input(path, params, status):
     assert client.get(path, params=params).status_code == status
+
+
+def test_home_goes_to_docs():
+    response = client.get("/", follow_redirects=False)
+    assert response.headers["location"] == "/docs"

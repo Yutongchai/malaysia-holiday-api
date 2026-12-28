@@ -4,7 +4,7 @@ from datetime import date
 from enum import Enum
 
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 
 from app import core
 
@@ -20,6 +20,11 @@ State = Enum("State", {code: code for code in core.STATES}, type=str)
 @app.exception_handler(ValueError)
 def bad_value(request: Request, exc: ValueError):
     return JSONResponse(status_code=400, content={"detail": str(exc)})
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/docs")
 
 
 @app.get("/states")

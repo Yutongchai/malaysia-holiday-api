@@ -30,6 +30,10 @@ python3 -m venv .venv
 
 支持 2015 到 2030 年。`estimated: true` 表示日期是推算的。
 
+## 部署（Vercel）
+
+在 https://vercel.com/new 用 GitHub 登录，导入这个仓库，直接点 Deploy，不用改设置。之后每次推送到 `main` 都会自动重新部署。Vercel 免费的 Hobby 方案只限非商业用途。
+
 ## 测试
 
 ```bash
